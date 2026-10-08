@@ -145,7 +145,24 @@ class ToolbarBuilder {
 					$this->createEditPageAction( $editActionKey, $views[ $editActionKey ] )
 				);
 			}
-			$group->insertEntry( $this->createWatchPageAction( 'watch', $watchData ) );
+
+			// Follow the same logic as standard mode for subscribe/watch action:
+			// check for a primary subscribe action (e.g., 'bookmark') with an icon,
+			// falling back to the watch action.
+			$primarySubscribeActionKey = self::findPrimarySubscribeAction( $views, $actions );
+			$subscribeAction = $views[ $primarySubscribeActionKey ]
+				?? $actions[ $primarySubscribeActionKey ]
+				?? null;
+			if ( $subscribeAction && isset( $subscribeAction['icon'] ) ) {
+				self::copyItemToGroup(
+					$subscribeAction,
+					$primarySubscribeActionKey,
+					$group,
+					$this->context
+				);
+			} else {
+				$group->insertEntry( $this->createWatchPageAction( 'watch', $watchData ) );
+			}
 
 			return $group;
 		}

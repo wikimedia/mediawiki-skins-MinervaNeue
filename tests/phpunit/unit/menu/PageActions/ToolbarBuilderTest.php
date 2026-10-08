@@ -18,7 +18,7 @@ use MediaWikiUnitTestCase;
  * @coversDefaultClass \MediaWiki\Minerva\Menu\PageActions\ToolbarBuilder
  */
 class ToolbarBuilderTest extends MediaWikiUnitTestCase {
-	private function makeBuilder() {
+	private function makeBuilder( array $skinOptionsOverrides = [] ) {
 		$title = $this->createMock( Title::class );
 		$outputPage = $this->createMock( OutputPage::class );
 		$loginTitle = $this->createMock( Title::class );
@@ -39,6 +39,7 @@ class ToolbarBuilderTest extends MediaWikiUnitTestCase {
 			$hookContainer,
 			$relevantUserPageHelper
 		);
+		$skinOptions->setMultiple( $skinOptionsOverrides );
 
 		return new ToolbarBuilder(
 			$title,
@@ -140,5 +141,52 @@ class ToolbarBuilderTest extends MediaWikiUnitTestCase {
 			'data-mw-foo',
 			$viewAttributeKeys,
 			'check the data attributes got copied over (T394560)' );
+	}
+
+	/**
+	 * @covers ::getGroup
+	 */
+	public function testGetGroupMinimalModeWatchFallback() {
+		$builder = $this->makeBuilder( [ SkinOptions::MINIMAL => true ] );
+		$group = $builder->getGroup(
+			[],
+			[
+				'edit' => [
+					'href' => '?action=edit',
+					'text' => 'edit',
+				],
+			]
+		);
+
+		$entries = $group->getEntries();
+		$this->assertCount( 2, $entries );
+		$this->assertSame( 'page-actions-edit', $entries[0]['name'] );
+		$this->assertSame( 'page-actions-watch', $entries[1]['name'] );
+	}
+
+	/**
+	 * @covers ::getGroup
+	 */
+	public function testGetGroupMinimalModeBookmark() {
+		$builder = $this->makeBuilder( [ SkinOptions::MINIMAL => true ] );
+		$group = $builder->getGroup(
+			[],
+			[
+				'edit' => [
+					'href' => '?action=edit',
+					'text' => 'edit',
+				],
+				'bookmark' => [
+					'href' => '?action=bookmark',
+					'icon' => 'bookmark',
+					'text' => 'bookmark',
+				],
+			]
+		);
+
+		$entries = $group->getEntries();
+		$this->assertCount( 2, $entries );
+		$this->assertSame( 'page-actions-edit', $entries[0]['name'] );
+		$this->assertSame( 'page-actions-bookmark', $entries[1]['name'] );
 	}
 }
