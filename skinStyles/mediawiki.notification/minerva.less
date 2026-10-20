@@ -1,0 +1,9 @@
+@import '../../minerva.less/minerva.variables.less';
+
+// Core shows notifications at the bottom on mobile and at the top on larger screens.
+@media all and ( min-width: @min-width-breakpoint-tablet ) {
+	// Keep notifications below the header until the page scrolls.
+	.mw-notification-area-layout {
+		top: @height-site-header;
+	}
+}

@@ -285,9 +285,8 @@
 			"mediawiki.editfont.styles": [
 				"skinStyles/mediawiki.editfont.styles/minerva.css"
 			],
-			"mediawiki.notification": [
-				"skinStyles/mobile.startup/drawers.less",
-				"skinStyles/mobile.startup/toast.less",
+			"+mediawiki.notification": [
+				"skinStyles/mediawiki.notification/minerva.less",
 				"skinStyles/mediawiki.watchstar.widgets.css"
 			],
 			"mediawiki.action.edit.styles": [
@@ -338,7 +337,6 @@
 				}
 			},
 			"images": {
-				"toast.mw-notification-type-error, .mw-notification.mw-notification-type-error": "resources/skins.minerva.content.styles.images/error.svg",
 				"a.external, .mw-parser-output a.external": {
 					"file": {
 						"ltr": "resources/skins.minerva.content.styles.images/link-external-ltr.svg",
