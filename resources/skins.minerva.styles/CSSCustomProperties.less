@@ -17,6 +17,9 @@
 @import 'mediawiki.skin.codex-design-tokens/theme-wikimedia-ui-mixin-dark.less';
 @import 'mediawiki.skin.codex-design-tokens/theme-wikimedia-ui-mixin-light.less';
 
+@OOUIIconSelectors: ~'.oo-ui-iconElement-icon:not( .oo-ui-image-progressive ):not( .oo-ui-image-destructive ):not( .oo-ui-checkboxInputWidget-checkIcon ):not( .oo-ui-image-invert ):not( .mw-no-invert )';
+@OOUIIndicatorSelectors: ~'.oo-ui-indicatorElement-indicator';
+
 /**
 * Placeholder Night mode color palette.
 * NOTE: These values are temporarily hard coded.
@@ -51,7 +54,6 @@
 	.cdx-mode-light();
 }
 
-.skin-invert,
 .notheme {
 	color-scheme: light;
 	color: @color-base;
@@ -70,8 +72,9 @@
 		.skin-invert,
 		.skin-invert-image img,
 		/* Special treatment of inverted OOUI icons, see T365764 */
-		.oo-ui-iconElement-icon:not( .oo-ui-image-progressive ):not( .oo-ui-image-destructive ):not( .oo-ui-checkboxInputWidget-checkIcon ):not( .oo-ui-image-invert ):not( .mw-no-invert ),
-		.oo-ui-indicatorElement-indicator {
+		@{OOUIIconSelectors},
+		@{OOUIIndicatorSelectors} {
+			color-scheme: light;
 			filter: invert( 1 ) hue-rotate( 180deg );
 		}
 
@@ -79,8 +82,8 @@
 		double inversion in an already inverted element */
 		.skin-invert,
 		.notheme {
-			.oo-ui-iconElement-icon:not( .oo-ui-image-progressive ):not( .oo-ui-image-destructive ):not( .oo-ui-checkboxInputWidget-checkIcon ):not( .oo-ui-image-invert ):not( .mw-no-invert ),
-			.oo-ui-indicatorElement-indicator {
+			@{OOUIIconSelectors},
+			@{OOUIIndicatorSelectors} {
 				filter: none !important;
 			}
 		}
