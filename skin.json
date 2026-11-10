@@ -118,6 +118,9 @@
 			"args": [
 				{
 					"name": "minerva",
+					"fragments": [
+						"Header"
+					],
 					"templateDirectory": "includes/Skins",
 					"templateSectionLinks": "SectionLinks",
 					"wrapSiteNotice": true,

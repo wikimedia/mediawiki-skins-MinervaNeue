@@ -44,6 +44,7 @@ use MediaWiki\Page\WikiPageFactory;
 use MediaWiki\Parser\ParserOptions;
 use MediaWiki\Registration\ExtensionRegistry;
 use MediaWiki\Revision\RevisionLookup;
+use MediaWiki\Skin\Fragments\SkinSupportingFragments;
 use MediaWiki\Skin\SkinMustache;
 use MediaWiki\Skin\SkinTemplate;
 use MediaWiki\SpecialPage\SpecialPage;
@@ -59,7 +60,7 @@ use Wikimedia\HtmlArmor\HtmlArmor;
  * A skin that works on both desktop and mobile
  * @ingroup Skins
  */
-class SkinMinerva extends SkinMustache {
+class SkinMinerva extends SkinMustache implements SkinSupportingFragments {
 	/** @const LEAD_SECTION_NUMBER integer which corresponds to the lead section
 	 * in editing mode
 	 */
