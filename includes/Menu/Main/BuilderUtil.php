@@ -62,14 +62,12 @@ final class BuilderUtil {
 			'n-mainpage-description' => [
 				'name' => 'main-page',
 				'text' => $definitions->msg( 'mainpage-description' ),
-				'icon' => 'newspaper',
 				'class' => '',
 				'href' => Title::newMainPage()->getLocalURL(),
 			],
 			'n-randompage' => [
 				'name' => 'random',
 				'text' => $definitions->msg( 'mobile-frontend-random-button' ),
-				'icon' => 'die',
 				'class' => '',
 				'href' => SpecialPage::getTitleFor( 'Randompage' )->getLocalURL(),
 			],
@@ -103,7 +101,7 @@ final class BuilderUtil {
 				$text,
 				$definition['href'],
 				$definition['class'],
-				$definition['icon']
+				$definition['icon'] ?? null
 			);
 			$group->insertEntry( $entry );
 		}
