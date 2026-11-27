@@ -61,7 +61,7 @@ final class BuilderUtil {
 		$entryDefinitions = [
 			'n-mainpage-description' => [
 				'name' => 'main-page',
-				'text' => $definitions->msg( 'mobile-frontend-main-page-button' ),
+				'text' => $definitions->msg( 'mainpage-description' ),
 				'icon' => 'newspaper',
 				'class' => '',
 				'href' => Title::newMainPage()->getLocalURL(),

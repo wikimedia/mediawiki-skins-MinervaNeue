@@ -30,7 +30,7 @@ class SkinMinervaTest extends MediaWikiIntegrationTestCase {
 
 	private const MAIN_MENU_MAIN_PAGE_ENTRY = [
 		'tag-name' => 'a',
-		'label' => '(mobile-frontend-main-page-button)',
+		'label' => '(mainpage-description)',
 		'array-attributes' => [
 			[
 				'key' => 'href',
