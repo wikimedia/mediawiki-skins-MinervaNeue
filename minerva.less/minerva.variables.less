@@ -41,7 +41,8 @@
 // after accounting for 3 icons - main menu, notification bell and user menu icon,
 // and the search bar.
 @min-size-interactive-touch-ems: unit( ( @min-size-interactive-touch / @font-size-browser ), em );
-@min-width-branding-box-ems: @device-width-tablet-ems - ( 3 * @min-size-interactive-touch-ems ) - @width-search-box;
+@spacing-user-menu-arrow-ems: unit( ( @spacing-horizontal-button / @font-size-browser ), em );
+@min-width-branding-box-ems: @device-width-tablet-ems - ( 3 * @min-size-interactive-touch-ems ) - @spacing-user-menu-arrow-ems - @width-search-box;
 // FIXME: This is the min-width before T349793 was merged. Remove when T366859 is resolved.
 @T366859-min-width-branding-box-ems: 10.0625em;
 

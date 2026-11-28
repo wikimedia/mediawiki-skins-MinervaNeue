@@ -83,8 +83,9 @@
 	}
 }
 
-/* FIXME: Remove when T366859 has been addressed */
-@media screen and ( min-width: 720px ) {
+/* FIXME: Remove when T366859 has been addressed. The min-width
+is the lower bound where the header begins to fail. */
+@media screen and ( min-width: @min-width-breakpoint-tablet ) {
 	.minerva-header {
 		.branding-box {
 			min-width: @T366859-min-width-branding-box-ems;
