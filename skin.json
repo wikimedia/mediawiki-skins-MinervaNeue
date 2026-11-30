@@ -94,9 +94,6 @@
 		},
 		"MinervaABSamplingRate": {
 			"value": 0
-		},
-		"MinervaTruncateLeadSection": {
-			"value": false
 		}
 	},
 	"ValidSkinNames": {
@@ -505,12 +502,10 @@
 				"mobile-frontend-editor-redlink-explain",
 				"minerva-download",
 				"minerva-watchlist-cta",
-				"mobile-frontend-redirected-from",
-				"minimal-minerva-lead-section-read-more"
+				"mobile-frontend-redirected-from"
 			],
 			"styles": [
-				"styles.less",
-				"truncateLeadSection.less"
+				"styles.less"
 			],
 			"templates": {
 				"IssueNotice.mustache": "page-issues/overlay/IssueNotice.mustache"
@@ -540,8 +535,7 @@
 				"Toolbar.js",
 				"mobileRedirect.js",
 				"references.js",
-				"watchstar.js",
-				"truncateLeadSection.js"
+				"watchstar.js"
 			]
 		},
 		"skins.minerva.categories.styles": {
