@@ -1,0 +1,19 @@
+@import 'mediawiki.skin.variables.less';
+
+/* Watchlist with AMC disabled */
+html.mw-mf-amc-clientpref-0 body.mw-special-Watchlist {
+	.watchlistDetails,
+	.mw-rcfilters-head,
+	.mw-fr-reviewlink,
+	.mw-rcfilters-spinner,
+	.mw-rcfilters-container {
+		display: none;
+	}
+
+	.mw-rcfilters-ui-changesListWrapperWidget {
+		border-top: 1px solid @border-color-subtle;
+		margin: 20px 0 0;
+		width: 100%;
+		max-width: none;
+	}
+}

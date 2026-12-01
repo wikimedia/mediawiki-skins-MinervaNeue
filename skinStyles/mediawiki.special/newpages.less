@@ -1,0 +1,52 @@
+@import '../../minerva.less/minerva.variables.less';
+@import '../../minerva.less/minerva.mixins.less';
+@import 'mediawiki.mixins.less';
+
+body.mw-special-Newpages {
+	.mw-contributions-list {
+		padding: 0;
+		margin: 0;
+
+		li {
+			.changeslist-row();
+		}
+	}
+
+	.mw-index-pager-list-header {
+		.changeslist-header();
+		box-sizing: border-box;
+	}
+
+	.mw-newpages-pagename {
+		font-weight: bold;
+	}
+
+	.mw-newpages-time,
+	.mw-userlink,
+	.mw-newpages-pagename {
+		display: block;
+	}
+
+	.comment,
+	.mw-userlink,
+	.mw-usertoollinks {
+		float: left;
+		padding: 0;
+	}
+
+	.comment {
+		clear: both;
+	}
+
+	.mw-usertoollinks {
+		margin-left: 8px;
+	}
+
+	.mw-changeslist-date {
+		display: none;
+	}
+
+	.mw-changeslist-time {
+		display: inline-block;
+	}
+}

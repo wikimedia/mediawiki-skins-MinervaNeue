@@ -9,10 +9,23 @@
 		color: @color-subtle;
 		font-size: @font-size-tag-line;
 	}
+
+	.ns-special & {
+		padding-top: @top-spacing-title-section-special-page;
+		display: flow-root;
+	}
 }
 
 .page-heading {
 	margin-bottom: @spacing-75;
+}
+
+// Special page overrides
+.ns-special {
+	.mw-body .mw-first-heading {
+		font-size: @font-size-xx-large;
+		font-weight: bold;
+	}
 }
 
 // used to disable the languages icon.

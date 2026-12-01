@@ -61,6 +61,11 @@ h4 {
 .content .mw-heading2,
 .content h2 {
 	font-family: @font-family-serif;
+
+	// Consistent header font across special pages
+	.ns-special & {
+		font-family: @font-family-base;
+	}
 }
 
 .pre-content h1,

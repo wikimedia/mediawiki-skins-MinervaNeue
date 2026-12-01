@@ -274,13 +274,11 @@
 				"skinStyles/mobile.startup/mobile.startup.less"
 			],
 			"mediawiki.special": [
-				"skinStyles/mobile.special.styles/minerva.less"
+				"skinStyles/mediawiki.special/newpages.less",
+				"skinStyles/mediawiki.special/watchlist.less"
 			],
 			"mediawiki.special.preferences.styles.ooui": [
 				"skinStyles/mediawiki.special.preferences.styles.ooui/minerva.less"
-			],
-			"mobile.special.styles": [
-				"skinStyles/mobile.special.styles/minerva.less"
 			],
 			"mediawiki.editfont.styles": [
 				"skinStyles/mediawiki.editfont.styles/minerva.css"
