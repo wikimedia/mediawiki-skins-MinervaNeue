@@ -121,8 +121,10 @@ class ToolbarBuilder {
 		$group = new Group( 'p-views' );
 
 		// Two modes: minimal and standard.
-		// Minimal mode displays a constant watch action plus, when available, a single edit action.
-		// NOTE Also used in standard mode for logged-out users.
+		// Minimal mode displays, when available, a single edit action, followed
+		// by a single subscribe action (e.g. 'bookmark', or a watch action as
+		// the fallback).
+		// NOTE: $watchData is also used in standard mode for logged-out users.
 		$watchData = [
 			'icon' => 'star',
 			'class' => '',
@@ -146,9 +148,10 @@ class ToolbarBuilder {
 				);
 			}
 
-			// Follow the same logic as standard mode for subscribe/watch action:
-			// check for a primary subscribe action (e.g., 'bookmark') with an icon,
-			// falling back to the watch action.
+			// Choose the primary subscribe action in the same order of priority
+			// as standard mode, see findPrimarySubscribeAction(). Unlike
+			// standard mode, if that action is missing or has no icon,
+			// fall back to a watch action linking to the login page.
 			$primarySubscribeActionKey = self::findPrimarySubscribeAction( $views, $actions );
 			$subscribeAction = $views[ $primarySubscribeActionKey ]
 				?? $actions[ $primarySubscribeActionKey ]

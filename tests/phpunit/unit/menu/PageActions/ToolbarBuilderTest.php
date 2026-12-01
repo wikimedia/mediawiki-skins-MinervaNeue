@@ -188,5 +188,63 @@ class ToolbarBuilderTest extends MediaWikiUnitTestCase {
 		$this->assertCount( 2, $entries );
 		$this->assertSame( 'page-actions-edit', $entries[0]['name'] );
 		$this->assertSame( 'page-actions-bookmark', $entries[1]['name'] );
+		$this->assertSame(
+			'ca-bookmark',
+			$this->getEntryId( $entries[1] ),
+			'check the ID that ReadingLists scripts rely on'
+		);
+	}
+
+	/**
+	 * @covers ::getGroup
+	 */
+	public function testGetGroupMinimalModeUnwatch() {
+		$builder = $this->makeBuilder( [ SkinOptions::MINIMAL => true ] );
+		$group = $builder->getGroup(
+			[],
+			[
+				'unwatch' => [
+					'href' => '?action=unwatch',
+					'icon' => 'unStar',
+					'text' => 'unwatch',
+				],
+			]
+		);
+
+		$entries = $group->getEntries();
+		$this->assertCount( 1, $entries );
+		$this->assertSame( 'page-actions-unwatch', $entries[0]['name'] );
+		$this->assertSame( 'ca-unwatch', $this->getEntryId( $entries[0] ) );
+	}
+
+	/**
+	 * @covers ::getGroup
+	 */
+	public function testGetGroupMinimalModeSubscribeFromActions() {
+		$builder = $this->makeBuilder( [ SkinOptions::MINIMAL => true ] );
+		$group = $builder->getGroup(
+			[
+				'dt-page-subscribe' => [
+					'href' => '?action=dtsubscribe',
+					'icon' => 'bell',
+					'text' => 'subscribe',
+				],
+			],
+			[]
+		);
+
+		$entries = $group->getEntries();
+		$this->assertCount( 1, $entries );
+		$this->assertSame( 'page-actions-dt-page-subscribe', $entries[0]['name'] );
+		$this->assertSame( 'ca-dt-page-subscribe', $this->getEntryId( $entries[0] ) );
+	}
+
+	/**
+	 * @param array $entry as returned by Group::getEntries
+	 * @return string|null the HTML ID of the entry's first component
+	 */
+	private function getEntryId( array $entry ): ?string {
+		$attributes = $entry['components'][0]['array-attributes'];
+		return array_column( $attributes, 'value', 'key' )['id'] ?? null;
 	}
 }
