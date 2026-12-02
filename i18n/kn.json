@@ -35,5 +35,9 @@
 	"minerva-page-actions-overflow": "ಇನ್ನಷ್ಟು",
 	"minerva-page-actions-language-switcher": "ಭಾಷೆಗಳು",
 	"minerva-page-actions-history": "ಇತಿಹಾಸ",
-	"minerva-page-tags-language-switcher": "{{PLURAL:$1|$1 ಭಾಷೆ|$1 ಭಾಷೆಗಳು}}"
+	"minerva-page-tags-language-switcher": "{{PLURAL:$1|$1 ಭಾಷೆ|$1 ಭಾಷೆಗಳು}}",
+	"minerva-page-tags-talkpage": "{{PLURAL:$1|$1 ಚರ್ಚೆ|$1 ಚರ್ಚೆಗಳು}}",
+	"minerva-page-tags-talkpage-generic": "ಚರ್ಚೆಗಳು",
+	"skin-minerva-issue-learn-more": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ",
+	"skin-minerva-mobile-option-MinervaShowCategories": "ವರ್ಗಗಳು"
 }
