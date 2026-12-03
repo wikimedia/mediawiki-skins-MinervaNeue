@@ -110,6 +110,7 @@
 				"Minerva.SkinUserPageHelper",
 				"NamespaceInfo",
 				"RevisionLookup",
+				"SpecialPageFactory",
 				"UserIdentityUtils",
 				"UserOptionsManager",
 				"WikiPageFactory"

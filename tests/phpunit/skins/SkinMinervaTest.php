@@ -8,6 +8,8 @@ use MediaWiki\Language\LanguageConverterFactory;
 use MediaWiki\Minerva\Menu\Main\BuilderUtil;
 use MediaWiki\Minerva\Skins\SkinMinerva;
 use MediaWiki\Output\OutputPage;
+use MediaWiki\SpecialPage\SpecialPage;
+use MediaWiki\Specials\SpecialBlankpage;
 use MediaWiki\Tests\Unit\Permissions\MockAuthorityTrait;
 use MediaWiki\Title\Title;
 use MediaWikiIntegrationTestCase;
@@ -139,6 +141,7 @@ class SkinMinervaTest extends MediaWikiIntegrationTestCase {
 			$services->getService( 'Minerva.SkinUserPageHelper' ),
 			$services->getNamespaceInfo(),
 			$services->getRevisionLookup(),
+			$services->getSpecialPageFactory(),
 			$services->getUserIdentityUtils(),
 			$services->getUserOptionsManager(),
 			$services->getWikiPageFactory(),
@@ -600,6 +603,74 @@ class SkinMinervaTest extends MediaWikiIntegrationTestCase {
 		$this->assertEquals( $expected['data-attributes'] ?? [], $btns[0]['data-attributes'] ?? [] );
 		$this->assertEquals( $expected['data-icon'] ?? [], $btns[0]['data-icon'] ?? [] );
 		$this->assertEquals( $expected['data-label'] ?? '', $btns[0]['data-label'] ?? '' );
+	}
+
+	private function getTemplateDataForLoggedInUser(): array {
+		$context = new RequestContext();
+		$context->setTitle( $this->getExistingTestPage()->getTitle() );
+		$context->setUser( $this->getTestUser()->getUser() );
+		$context->setLanguage( 'qqx' );
+		return $this->newSkinMinerva( $context )->getTemplateData();
+	}
+
+	/**
+	 * Special:Home comes from Extension:GrowthExperiments, which may not be installed,
+	 * so each test decides for itself whether the page exists.
+	 */
+	private function setHomeSpecialPageExists( bool $exists ): void {
+		$this->setTemporaryHook( 'SpecialPage_initList', static function ( array &$list ) use ( $exists ) {
+			if ( $exists ) {
+				$list['Home'] = SpecialBlankpage::class;
+			} else {
+				unset( $list['Home'] );
+			}
+		} );
+		if ( $exists ) {
+			// A special page also needs an alias before a link to it can be made.
+			// GrowthExperiments defines it in its alias file, so add it here too.
+			$this->setTemporaryHook(
+				'LocalisationCacheRecache',
+				static function ( $cache, $code, array &$allData ) {
+					$allData['specialPageAliases']['Home'] = [ 'Home' ];
+				}
+			);
+		}
+	}
+
+	/**
+	 * @covers ::getTemplateData
+	 */
+	public function testGetTemplateDataHomeButton() {
+		$this->setHomeSpecialPageExists( true );
+		$this->overrideSkinOptions( [ SkinOptions::HOME_BUTTON => true ] );
+
+		$button = $this->getTemplateDataForLoggedInUser()['data-minerva-home-button'];
+
+		$this->assertSame( 'a', $button['tag-name'] );
+		$this->assertSame( [ 'icon' => 'home' ], $button['data-icon'] );
+		$this->assertSame( '(minerva-header-home-button)', $button['label'] );
+		$this->assertContains(
+			[ 'key' => 'href', 'value' => SpecialPage::getTitleFor( 'Home' )->getLocalURL() ],
+			$button['array-attributes']
+		);
+	}
+
+	/**
+	 * @covers ::getTemplateData
+	 */
+	public function testGetTemplateDataHomeButtonIsHiddenByDefault() {
+		$this->setHomeSpecialPageExists( true );
+		$this->assertNull( $this->getTemplateDataForLoggedInUser()['data-minerva-home-button'] );
+	}
+
+	/**
+	 * @covers ::getTemplateData
+	 */
+	public function testGetTemplateDataHomeButtonIsHiddenWithoutSpecialHome() {
+		$this->setHomeSpecialPageExists( false );
+		$this->overrideSkinOptions( [ SkinOptions::HOME_BUTTON => true ] );
+
+		$this->assertNull( $this->getTemplateDataForLoggedInUser()['data-minerva-home-button'] );
 	}
 
 	/**

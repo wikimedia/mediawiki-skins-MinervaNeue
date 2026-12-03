@@ -61,6 +61,7 @@
 	"minerva-page-tags-language-switcher": "Label for language switcher.\n\nArguments:\n* $1 number of languages, supports plural",
 	"minerva-page-tags-talkpage": "Label for talk page link.\n\nArguments:\n* $1 number of talk page topics, supports plural",
 	"minerva-page-tags-talkpage-generic": "Label for talk page link.",
+	"minerva-header-home-button": "Label of the Home button in the header, shown after the search button. It links to [[Special:Home]]. Only shown to users in the Home navigation experiment of the GrowthExperiments extension.",
 	"minerva-prefs-talkpage": "Link to Minerva Neue talk page which is shown before the preview link in skin preferences.",
 	"skinname-minerva": "{{name}}",
 	"minerva-skin-desc": "{{desc|name=Minerva Neue|url=https://www.mediawiki.org/wiki/Skin:Minerva_Neue|what=skin}}",

@@ -44,6 +44,7 @@
 	"minerva-page-tags-language-switcher": "{{PLURAL:$1|$1 language|$1 languages}}",
 	"minerva-page-tags-talkpage": "{{PLURAL:$1|$1 discussion|$1 discussions}}",
 	"minerva-page-tags-talkpage-generic": "discussions",
+	"minerva-header-home-button": "Home",
 	"minerva-prefs-talkpage": "[https://www.mediawiki.org/wiki/Skin_talk:Minerva_Neue Discussion]",
 	"skinname-minerva": "MinervaNeue",
 	"minerva-skin-desc": "A responsive mobile first skin",

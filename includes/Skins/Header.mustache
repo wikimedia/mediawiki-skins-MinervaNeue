@@ -1,5 +1,5 @@
 <header class="header-container header-chrome">
-	<div class="minerva-header">
+	<div class="minerva-header{{#data-minerva-home-button}} minerva-header--home-button{{/data-minerva-home-button}}">
 		<nav class="navigation-drawer toggle-list view-border-box">
 			<input type="checkbox" id="main-menu-input"
 				data-event-name="ui.mainmenu"
@@ -18,6 +18,9 @@
 		{{#data-minerva-search-box}}
 			{{>SearchBox}}
 		{{/data-minerva-search-box}}
+		{{#data-minerva-home-button}}
+		{{>Button}}
+		{{/data-minerva-home-button}}
 		{{#data-minerva-badge-container}}
 		<div class="minerva-badge-container">
 			{{>Button}}

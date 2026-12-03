@@ -48,6 +48,7 @@ use MediaWiki\Skin\Fragments\SkinSupportingFragments;
 use MediaWiki\Skin\SkinMustache;
 use MediaWiki\Skin\SkinTemplate;
 use MediaWiki\SpecialPage\SpecialPage;
+use MediaWiki\SpecialPage\SpecialPageFactory;
 use MediaWiki\Title\NamespaceInfo;
 use MediaWiki\Title\Title;
 use MediaWiki\User\Options\UserOptionsManager;
@@ -86,6 +87,7 @@ class SkinMinerva extends SkinMustache implements SkinSupportingFragments {
 	 * @param SkinUserPageHelper $skinUserPageHelper
 	 * @param NamespaceInfo $namespaceInfo
 	 * @param RevisionLookup $revisionLookup
+	 * @param SpecialPageFactory $specialPageFactory
 	 * @param UserIdentityUtils $userIdentityUtils
 	 * @param UserOptionsManager $userOptionsManager
 	 * @param WikiPageFactory $wikiPageFactory
@@ -102,6 +104,7 @@ class SkinMinerva extends SkinMustache implements SkinSupportingFragments {
 		SkinUserPageHelper $skinUserPageHelper,
 		private readonly NamespaceInfo $namespaceInfo,
 		private readonly RevisionLookup $revisionLookup,
+		private readonly SpecialPageFactory $specialPageFactory,
 		private readonly UserIdentityUtils $userIdentityUtils,
 		private readonly UserOptionsManager $userOptionsManager,
 		private readonly WikiPageFactory $wikiPageFactory,
@@ -464,12 +467,59 @@ class SkinMinerva extends SkinMustache implements SkinSupportingFragments {
 			'data-minerva-notifications' => $notifications ? [
 				'array-buttons' => $this->getNotificationButtons( $notifications ),
 			] : null,
+			'data-minerva-home-button' => $this->getHomeButton(),
 			'data-minerva-tabs' => $this->getTabsData( $associatedPagesPortletData, $associatedPages['id'] ?? null ),
 			'data-minerva-page-actions' => $this->getPageActions( $actions, $views ),
 			'data-minerva-page-tags' => $this->getPageTags(),
 			'data-minerva-secondary-actions' => $this->getSecondaryActions( $associatedPagesPortletData ),
 			'html-minerva-subject-link' => $this->getSubjectPage(),
 			'data-minerva-history-link' => $this->getHistoryLink( $this->getTitle() ),
+		];
+	}
+
+	/**
+	 * A Home button that sits after the search button in the header.
+	 * Shown when an extension turns on SkinOptions::HOME_BUTTON, as the Home
+	 * navigation experiment in Extension:GrowthExperiments does (T446355).
+	 *
+	 * To try it locally:
+	 * - Make Special:Home exist: load Extension:GrowthExperiments and
+	 *   Extension:PersonalDashboard, and set `$wgGEHomeEnabled = true;`.
+	 * - Turn the option on in LocalSettings.php:
+	 *
+	 *       $wgHooks['SkinMinervaOptionsInit'][] = static function ( $skin, $skinOptions ) {
+	 *           $skinOptions->setMultiple( [ \MediaWiki\Minerva\SkinOptions::HOME_BUTTON => true ] );
+	 *       };
+	 *
+	 * - View a page in the mobile view, for example with `?useformat=mobile`. The
+	 *   SkinMinervaOptionsInit hook only runs there, so `?useskin=minerva` alone
+	 *   does not show the button.
+	 *
+	 * @return array|null Data for the Button template, or null when it is not shown.
+	 */
+	private function getHomeButton(): ?array {
+		if ( !$this->skinOptions->get( SkinOptions::HOME_BUTTON ) ) {
+			return null;
+		}
+		// Special:Home is added by Extension:GrowthExperiments, and only on wikis where
+		// its Home feature is available. Without it the button would lead to an error page.
+		if ( !$this->specialPageFactory->exists( 'Home' ) ) {
+			return null;
+		}
+		return [
+			'tag-name' => 'a',
+			'isButton' => true,
+			'classes' => 'minerva-header-home-button',
+			'array-attributes' => [
+				[
+					'key' => 'href',
+					'value' => SpecialPage::getTitleFor( 'Home' )->getLocalURL(),
+				],
+			],
+			'data-icon' => [
+				'icon' => 'home',
+			],
+			'label' => $this->msg( 'minerva-header-home-button' )->text(),
 		];
 	}
 

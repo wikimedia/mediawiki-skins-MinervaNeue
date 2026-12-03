@@ -44,6 +44,7 @@ final class SkinOptions {
 	public const TABS_ON_SPECIALS = 'tabsOnSpecials';
 	public const MAIN_MENU_EXPANDED = 'mainMenuExpanded';
 	public const MINIMAL = 'minimal';
+	public const HOME_BUTTON = 'homeButton';
 
 	/**
 	 * Note stable skin options default to true for desktop-Minerva and are expected to be
@@ -74,6 +75,11 @@ final class SkinOptions {
 		self::MAIN_MENU_EXPANDED => true,
 		/** whether to show a minimal/simplified header & toolbelt */
 		self::MINIMAL => false,
+		/**
+		 * Whether to show a Home button after the search button in the header.
+		 * Used by the Home navigation experiment in Extension:GrowthExperiments (T446355).
+		 */
+		self::HOME_BUTTON => false,
 	];
 
 	public function __construct(
@@ -186,6 +192,7 @@ final class SkinOptions {
 					),
 				self::TABS_ON_SPECIALS => true,
 				self::MINIMAL => false,
+				self::HOME_BUTTON => false,
 			] );
 			( new HookRunner( $this->hookContainer ) )->onSkinMinervaOptionsInit( $skin, $this );
 		}

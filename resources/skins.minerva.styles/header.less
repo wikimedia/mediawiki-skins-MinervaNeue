@@ -61,6 +61,29 @@
 	}
 }
 
+// The header has room for the logo and four icons. The Home button
+// (SkinOptions::HOME_BUTTON) is a fifth, so on narrow screens the header would
+// scroll sideways. On screens narrower than @min-width-header-home-button, when the
+// Home button is shown, the icon buttons are 40px wide instead of 44px and the user
+// menu button 54px instead of 60px. Other headers keep the default sizes.
+// This is an intentional trade-off: 40px is below the 44px touch target size Codex
+// uses, but well above the WCAG AA minimum of 24px, and it is the size chosen in
+// the design on T446355.
+@media screen and ( max-width: @max-width-header-home-button-compact ) {
+	.minerva-header--home-button {
+		// Codex styles can load after this, so be more specific than
+		// `.cdx-button--icon-only.cdx-button--size-large`.
+		.cdx-button.cdx-button--icon-only.cdx-button--size-large {
+			min-width: 40px;
+		}
+
+		.minerva-user-menu .toggle-list__toggle {
+			padding-right: @spacing-50;
+			padding-left: @spacing-50;
+		}
+	}
+}
+
 @media screen and ( min-width: @min-width-breakpoint-tablet ) {
 	.minerva-header {
 		.branding-box {
@@ -74,6 +97,12 @@
 			display: block;
 			width: @width-search-box;
 			max-width: @width-search-box;
+		}
+
+		// Make room for the Home button (SkinOptions::HOME_BUTTON), which would
+		// otherwise push the header wider than the screen.
+		&--home-button .search-box {
+			width: @width-search-box-home-button;
 		}
 
 		// stylelint-disable-next-line selector-max-id

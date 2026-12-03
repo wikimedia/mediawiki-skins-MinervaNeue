@@ -46,6 +46,26 @@
 // FIXME: This is the min-width before T349793 was merged. Remove when T366859 is resolved.
 @T366859-min-width-branding-box-ems: 10.0625em;
 
+// Header with the Home button (SkinOptions::HOME_BUTTON, T446355).
+// The user menu button is 60px wide: an icon, a dropdown arrow and padding.
+@width-user-menu-toggle: 60px;
+// Width of a wide logo, as on Wikipedia, used to work out the breakpoint below.
+@width-logo-wide: 140px;
+// Narrowest screen where the header fits the Home button at the default button sizes,
+// for a logged-in user on a wiki with a wide logo:
+// header padding on both sides
+// + the main menu button, which sits flush with the left edge, so loses @spacing-75
+// + the logo
+// + the search, Home and notifications buttons
+// + the user menu button, which sits flush with the right edge, so loses @spacing-75.
+// This adds up to 384px. Narrower screens get smaller header buttons, see header.less.
+@min-width-header-home-button: ( 2 * @padding-content ) + ( @min-size-interactive-touch - @spacing-75 ) + @width-logo-wide + ( 3 * @min-size-interactive-touch ) + ( @width-user-menu-toggle - @spacing-75 );
+@max-width-header-home-button-compact: @min-width-header-home-button - 1px;
+// From the tablet breakpoint the search box is shown in full. The Home button takes the
+// room of one more icon, so the search box starts that much narrower. It still grows
+// back into any spare room, up to @width-search-box.
+@width-search-box-home-button: @width-search-box - @min-size-interactive-touch-ems;
+
 @top-spacing-title-section: @spacing-125;
 @top-spacing-title-section-special-page: @spacing-150;
 
