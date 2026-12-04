@@ -58,16 +58,21 @@ final class BuilderUtil {
 	): Group {
 		$group = new Group( 'p-navigation' );
 
+		// The icons here are fallbacks. Core usually provides them, but not when
+		// a wiki's MediaWiki:Sidebar leaves these links out or names them differently.
+		// Keep the icon names in sync with core's Skin::getSidebarIcon().
 		$entryDefinitions = [
 			'n-mainpage-description' => [
 				'name' => 'main-page',
 				'text' => $definitions->msg( 'mainpage-description' ),
+				'icon' => 'newspaper',
 				'class' => '',
 				'href' => Title::newMainPage()->getLocalURL(),
 			],
 			'n-randompage' => [
 				'name' => 'random',
 				'text' => $definitions->msg( 'mobile-frontend-random-button' ),
+				'icon' => 'die',
 				'class' => '',
 				'href' => SpecialPage::getTitleFor( 'Randompage' )->getLocalURL(),
 			],
@@ -101,7 +106,7 @@ final class BuilderUtil {
 				$text,
 				$definition['href'],
 				$definition['class'],
-				$definition['icon'] ?? null
+				$definition['icon']
 			);
 			$group->insertEntry( $entry );
 		}

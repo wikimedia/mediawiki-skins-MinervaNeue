@@ -5,6 +5,7 @@ namespace MediaWiki\Minerva;
 use MediaWiki\Context\RequestContext;
 use MediaWiki\Language\ILanguageConverter;
 use MediaWiki\Language\LanguageConverterFactory;
+use MediaWiki\Minerva\Menu\Main\BuilderUtil;
 use MediaWiki\Minerva\Skins\SkinMinerva;
 use MediaWiki\Output\OutputPage;
 use MediaWiki\Tests\Unit\Permissions\MockAuthorityTrait;
@@ -885,5 +886,34 @@ class SkinMinervaTest extends MediaWikiIntegrationTestCase {
 		$this->assertFalse( $tags['items'][0]['link']['href'] );
 		$this->assertStringContainsString( 'disabled', $tags['items'][0]['classes'] );
 		$this->assertSame( '(mobile-frontend-language-article-heading)', $tags['items'][0]['label'] );
+	}
+
+	public static function provideDiscoveryToolsFallbackIcons() {
+		return [
+			'MediaWiki:Sidebar has no navigation links' => [ [] ],
+			'MediaWiki:Sidebar links have no icon' => [ [
+				[ 'id' => 'n-mainpage-description', 'text' => 'Main page', 'href' => '/Main' ],
+				[ 'id' => 'n-randompage', 'text' => 'Random', 'href' => '/Random' ],
+			] ],
+		];
+	}
+
+	/**
+	 * Core provides these icons only when MediaWiki:Sidebar has the standard
+	 * Main page and Random entries, so Minerva keeps its own as a fallback (T434015).
+	 *
+	 * @covers \MediaWiki\Minerva\Menu\Main\BuilderUtil::getDiscoveryTools
+	 * @dataProvider provideDiscoveryToolsFallbackIcons
+	 */
+	public function testDiscoveryToolsFallbackIcons( array $navigationTools ) {
+		$definitions = $this->getServiceContainer()->getService( 'Minerva.Menu.Definitions' )
+			->setContext( RequestContext::getMain() );
+
+		$group = BuilderUtil::getDiscoveryTools( $definitions, $navigationTools );
+
+		$this->assertSame( 'newspaper',
+			$group->getEntryByName( 'main-page' )->getComponents()[0]['data-icon']['icon'] );
+		$this->assertSame( 'die',
+			$group->getEntryByName( 'random' )->getComponents()[0]['data-icon']['icon'] );
 	}
 }
