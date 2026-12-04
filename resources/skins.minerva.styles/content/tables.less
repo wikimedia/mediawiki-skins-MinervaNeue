@@ -27,6 +27,10 @@
 
 		caption {
 			display: block;
+			font-weight: bold;
+			// A wide table scrolls sideways on a small screen, so a centred
+			// caption could be out of view. Keep it at the start instead.
+			text-align: left;
 		}
 	}
 }
@@ -38,11 +42,6 @@
 		/* following 4 rules are needed for scrolling */
 		overflow: auto; /* for browsers that don't support overflow-y */
 		overflow: auto hidden;
-	}
-
-	caption {
-		font-weight: bold;
-		text-align: left;
 	}
 }
 
