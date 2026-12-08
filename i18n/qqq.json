@@ -15,7 +15,8 @@
 			"Siebrand",
 			"Umherirrender",
 			"Xiplus",
-			"Foomin10"
+			"Foomin10",
+			"Srf123"
 		]
 	},
 	"minerva-last-modified-date": "Text that displays the date the page was last modified. Parameters:\n* $1 - date\n* $2 - time\n{{Related|Mobile-frontend-last-modified}}",
@@ -59,11 +60,11 @@
 	"minerva-page-actions-editfull": "In the secondary page menu, the edit full page button label",
 	"minerva-page-actions-overflow": "In the secondary page menu, short text describing the button that triggers the drop-down menu\n{{Identical|More}}",
 	"minerva-page-actions-language-switcher": "In the secondary page menu, the language switcher item button label\n{{Identical|Language}}",
-	"minerva-page-actions-history": "In the secondary page menu, a short label for the history link",
+	"minerva-page-actions-history": "In the secondary page menu, a short label for the history link\n{{Identical|History}}",
 	"minerva-prefs-talkpage": "Link to Minerva Neue talk page which is shown before the preview link in skin preferences.",
 	"skinname-minerva": "{{name}}",
 	"minerva-skin-desc": "{{desc|name=Minerva Neue|url=https://www.mediawiki.org/wiki/Skin:Minerva_Neue|what=skin}}",
-	"skin-minerva-issue-learn-more": "Label for link that allows expanding of ambox issue templates.",
+	"skin-minerva-issue-learn-more": "Label for link that allows expanding of ambox issue templates.\n{{Identical|Learn more}}",
 	"skin-minerva-time-ago-seconds": "Text that displays the age of the diff. Parameters:\n* $1 - number of seconds",
 	"skin-minerva-time-ago-minutes": "Text that displays the age of the diff. Parameters:\n* $1 - number of minutes",
 	"skin-minerva-time-ago-hours": "Text that displays the age of the diff. Parameters:\n* $1 - number of hours",
