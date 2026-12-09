@@ -267,9 +267,6 @@
 			"mediawiki.hlist": [
 				"skinStyles/mediawiki.hlist/minerva.less"
 			],
-			"mobile.languages.structured": [
-				"skinStyles/mobile.languages.structured/LanguageSearcher.less"
-			],
 			"mobile.startup": [
 				"skinStyles/mobile.startup/mobile.startup.less"
 			],
