@@ -69,7 +69,7 @@
 // This is an intentional trade-off: 40px is below the 44px touch target size Codex
 // uses, but well above the WCAG AA minimum of 24px, and it is the size chosen in
 // the design on T446355.
-@media screen and ( max-width: @max-width-header-home-button-compact ) {
+@media screen and ( max-width: @max-width-breakpoint-tablet ) {
 	.minerva-header--home-button {
 		// Codex styles can load after this, so be more specific than
 		// `.cdx-button--icon-only.cdx-button--size-large`.
@@ -96,28 +96,18 @@
 		.search-box {
 			display: block;
 			width: @width-search-box;
-			max-width: @width-search-box;
+			max-width: @max-width-search-box;
 		}
 
 		// Make room for the Home button (SkinOptions::HOME_BUTTON), which would
 		// otherwise push the header wider than the screen.
 		&--home-button .search-box {
-			width: @width-search-box-home-button;
+			width: @width-search-box - @min-size-interactive-touch-ems;
 		}
 
 		// stylelint-disable-next-line selector-max-id
 		#searchIcon {
 			display: none;
-		}
-	}
-}
-
-/* FIXME: Remove when T366859 has been addressed. The min-width
-is the lower bound where the header begins to fail. */
-@media screen and ( min-width: @min-width-breakpoint-tablet ) {
-	.minerva-header {
-		.branding-box {
-			min-width: @T366859-min-width-branding-box-ems;
 		}
 	}
 }

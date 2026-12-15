@@ -31,7 +31,6 @@
 @height-site-header: unit( ( 54 / @font-size-browser ), em );
 @height-overlay-header: unit( ( 48 / @font-size-browser ), em );
 @padding-vertical-header: 0.15em;
-@width-search-box: ( 375 / 16em );
 @device-width-tablet-ems: unit( ( @min-width-breakpoint-tablet / @font-size-browser ), em );
 // This is the minimum width at which the logo can be rendered safely for logged in users,
 // using advanced mobile mode,
@@ -42,29 +41,14 @@
 // and the search bar.
 @min-size-interactive-touch-ems: unit( ( @min-size-interactive-touch / @font-size-browser ), em );
 @spacing-user-menu-arrow-ems: unit( ( @spacing-horizontal-button / @font-size-browser ), em );
-@min-width-branding-box-ems: @device-width-tablet-ems - ( 3 * @min-size-interactive-touch-ems ) - @spacing-user-menu-arrow-ems - @width-search-box;
-// FIXME: This is the min-width before T349793 was merged. Remove when T366859 is resolved.
-@T366859-min-width-branding-box-ems: 10.0625em;
 
-// Header with the Home button (SkinOptions::HOME_BUTTON, T446355).
-// The user menu button is 60px wide: an icon, a dropdown arrow and padding.
-@width-user-menu-toggle: 60px;
-// Width of a wide logo, as on Wikipedia, used to work out the breakpoint below.
-@width-logo-wide: 140px;
-// Narrowest screen where the header fits the Home button at the default button sizes,
-// for a logged-in user on a wiki with a wide logo:
-// header padding on both sides
-// + the main menu button, which sits flush with the left edge, so loses @spacing-75
-// + the logo
-// + the search, Home and notifications buttons
-// + the user menu button, which sits flush with the right edge, so loses @spacing-75.
-// This adds up to 384px. Narrower screens get smaller header buttons, see header.less.
-@min-width-header-home-button: ( 2 * @padding-content ) + ( @min-size-interactive-touch - @spacing-75 ) + @width-logo-wide + ( 3 * @min-size-interactive-touch ) + ( @width-user-menu-toggle - @spacing-75 );
-@max-width-header-home-button-compact: @min-width-header-home-button - 1px;
-// From the tablet breakpoint the search box is shown in full. The Home button takes the
-// room of one more icon, so the search box starts that much narrower. It still grows
-// back into any spare room, up to @width-search-box.
-@width-search-box-home-button: @width-search-box - @min-size-interactive-touch-ems;
+// calculate the remaining width after accounting for 3 icons and the spacing for the user menu arrow
+// and use it to calculate width of the branding box and search box with a 2:1 ratio.
+@header-width-remaining: @device-width-tablet-ems - ( 3 * @min-size-interactive-touch-ems ) - @spacing-user-menu-arrow-ems;
+@min-width-branding-box-ems: (@header-width-remaining / 3 );
+@width-search-box: ( @min-width-branding-box-ems * 2 );
+// Historic value carried over from Ib8574cbc4b10cfea2864b1495e2a90a0d289a3fa
+@max-width-search-box: unit( ( 370 / @font-size-browser ), rem );
 
 @top-spacing-title-section: @spacing-125;
 @top-spacing-title-section-special-page: @spacing-150;
