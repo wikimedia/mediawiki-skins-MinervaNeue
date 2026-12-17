@@ -55,6 +55,7 @@
 	"minerva-page-tags-language-switcher": "{{PLURAL:$1|$1 dil}}",
 	"minerva-page-tags-talkpage": "{{PLURAL:$1|$1 müzakirə}}",
 	"minerva-page-tags-talkpage-generic": "müzakirələr",
+	"minerva-header-home-button": "Ana səhifə",
 	"minerva-prefs-talkpage": "[https://www.mediawiki.org/wiki/Skin_talk:Minerva_Neue Müzakirə]",
 	"minerva-skin-desc": "Responsiv mobil dizayn",
 	"skin-minerva-issue-learn-more": "Daha ətraflı",

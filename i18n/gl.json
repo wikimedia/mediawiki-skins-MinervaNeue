@@ -52,6 +52,7 @@
 	"minerva-page-tags-language-switcher": "{{PLURAL:$1|$1 lingua|$1 linguas}}",
 	"minerva-page-tags-talkpage": "{{PLURAL:$1|$1 debate|$1 debates}}",
 	"minerva-page-tags-talkpage-generic": "debates",
+	"minerva-header-home-button": "Inicio",
 	"minerva-prefs-talkpage": "[https://www.mediawiki.org/wiki/Skin_talk:Minerva_Neue Conversa]",
 	"minerva-skin-desc": "Un tema reactivo para dispositivos móbiles",
 	"skin-minerva-issue-learn-more": "Máis información",
