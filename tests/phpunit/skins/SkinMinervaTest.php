@@ -605,9 +605,9 @@ class SkinMinervaTest extends MediaWikiIntegrationTestCase {
 		$this->assertEquals( $expected['data-label'] ?? '', $btns[0]['data-label'] ?? '' );
 	}
 
-	private function getTemplateDataForLoggedInUser(): array {
+	private function getTemplateDataForLoggedInUser( ?Title $title = null ): array {
 		$context = new RequestContext();
-		$context->setTitle( $this->getExistingTestPage()->getTitle() );
+		$context->setTitle( $title ?? $this->getExistingTestPage()->getTitle() );
 		$context->setUser( $this->getTestUser()->getUser() );
 		$context->setLanguage( 'qqx' );
 		return $this->newSkinMinerva( $context )->getTemplateData();
@@ -649,6 +649,28 @@ class SkinMinervaTest extends MediaWikiIntegrationTestCase {
 		$this->assertSame( 'a', $button['tag-name'] );
 		$this->assertSame( [ 'icon' => 'home' ], $button['data-icon'] );
 		$this->assertSame( '(minerva-header-home-button)', $button['label'] );
+		$this->assertContains(
+			[
+				'key' => 'href',
+				'value' => SpecialPage::getTitleFor( 'Home' )->getLocalURL( [ 'source' => 'nav-bar-button' ] ),
+			],
+			$button['array-attributes']
+		);
+	}
+
+	/**
+	 * A tap on the button on Home must not count as a visit from the button.
+	 *
+	 * @covers ::getTemplateData
+	 */
+	public function testGetTemplateDataHomeButtonHasNoSourceOnHome() {
+		$this->setHomeSpecialPageExists( true );
+		$this->overrideSkinOptions( [ SkinOptions::HOME_BUTTON => true ] );
+
+		$button = $this->getTemplateDataForLoggedInUser(
+			SpecialPage::getTitleFor( 'Home' )
+		)['data-minerva-home-button'];
+
 		$this->assertContains(
 			[ 'key' => 'href', 'value' => SpecialPage::getTitleFor( 'Home' )->getLocalURL() ],
 			$button['array-attributes']

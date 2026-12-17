@@ -506,6 +506,12 @@ class SkinMinerva extends SkinMustache implements SkinSupportingFragments {
 		if ( !$this->specialPageFactory->exists( 'Home' ) ) {
 			return null;
 		}
+		// The source parameter tells the Home instrumentation in Extension:GrowthExperiments
+		// that the user came from this button. The analysis of the Home navigation experiment
+		// uses it (T446358). On Home, the button does not add the parameter, so a tap on it
+		// does not count as a visit from the button. To be removed after experiment or allow extensions
+		// to add query params to skin links somehow.
+		$query = $this->getTitle()->isSpecial( 'Home' ) ? [] : [ 'source' => 'nav-bar-button' ];
 		return [
 			'tag-name' => 'a',
 			'isButton' => true,
@@ -513,7 +519,7 @@ class SkinMinerva extends SkinMustache implements SkinSupportingFragments {
 			'array-attributes' => [
 				[
 					'key' => 'href',
-					'value' => SpecialPage::getTitleFor( 'Home' )->getLocalURL(),
+					'value' => SpecialPage::getTitleFor( 'Home' )->getLocalURL( $query ),
 				],
 			],
 			'data-icon' => [
