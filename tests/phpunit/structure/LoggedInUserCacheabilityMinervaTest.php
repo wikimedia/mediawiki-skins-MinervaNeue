@@ -2,10 +2,13 @@
 namespace MediaWiki\Tests\Structure;
 
 use MediaWiki\Context\RequestContext;
+use MediaWiki\Minerva\Permissions\IMinervaPagePermissions;
+use MediaWiki\Request\FauxRequest;
 use MediaWiki\Skin\Skin;
 use MediaWiki\Title\Title;
 use MediaWiki\User\User;
 use MobileContext;
+use Wikimedia\TestingAccessWrapper;
 
 /**
  * @group Database
@@ -23,6 +26,109 @@ class LoggedInUserCacheabilityMinervaTest extends LoggedInUserCacheabilityTest {
 
 	public function getSkin(): string {
 		return 'minerva';
+	}
+
+	/**
+	 * The history link in the page actions, and the two classes for its layout (T444332).
+	 * The html class is for the user. The body class is for the page.
+	 *
+	 * @dataProvider provideHistoryLinkCases
+	 */
+	public function testHistoryLinkClasses(
+		string $viewerType, string $pageType, bool $htmlClass, bool $bodyClass, bool $historyLink
+	): void {
+		$this->overrideConfigValue(
+			'MinervaHistoryInPageActions',
+			[
+				'base' => false,
+				'loggedin' => true
+			]
+		);
+
+		$viewer = $this->getViewerForHistoryLinkCase( $viewerType );
+		$title = $this->getTitleForHistoryLinkCase( $pageType );
+
+		$skin = $this->prepareSkin( $this->getSkin(), $title, $viewer );
+		if ( $pageType === 'diff' ) {
+			// A diff is a request parameter. Set it, then set the skin options again.
+			RequestContext::getMain()->getRequest()->setVal( 'diff', 'prev' );
+			$this->activateMobileSkin( $skin );
+		}
+
+		$out = $skin->getOutput();
+		$skin->initPage( $out );
+		$htmlClasses = TestingAccessWrapper::newFromObject( $out )->mAdditionalHtmlClasses;
+		$bodyClasses = explode( ' ', $out->getBodyAttributes( $skin )['class'] );
+		$permissions = $this->getServiceContainer()->getService( 'Minerva.Permissions' );
+
+		$this->assertSame(
+			$htmlClass,
+			in_array( 'minerva-user-has-history-link', $htmlClasses ),
+			'html class'
+		);
+		$this->assertSame(
+			$bodyClass,
+			in_array( 'minerva--history-page-action-enabled', $bodyClasses ),
+			'body class'
+		);
+		$this->assertSame(
+			$historyLink,
+			$permissions->isAllowed( IMinervaPagePermissions::HISTORY ),
+			'history link in the page actions'
+		);
+	}
+
+	public static function provideHistoryLinkCases(): array {
+		return [
+			// viewer, page, html class, body class, history link
+			'logged out, article' => [ 'anonymous', 'article', false, false, false ],
+			'temporary account, article' => [ 'temp', 'article', true, false, true ],
+			'named account, article' => [ 'named', 'article', true, false, true ],
+			'logged out, user page' => [ 'anonymous', 'userPage', false, true, true ],
+			'temporary account, user page' => [ 'temp', 'userPage', true, true, true ],
+			'logged out, diff' => [ 'anonymous', 'diff', false, true, true ],
+			// The page of a hidden user is like any other page, for every viewer.
+			'logged out, hidden user page' => [ 'anonymous', 'hiddenUserPage', false, false, false ],
+			'suppressor, hidden user page' => [ 'suppressor', 'hiddenUserPage', true, false, true ],
+		];
+	}
+
+	private function getViewerForHistoryLinkCase( string $viewerType ): User {
+		switch ( $viewerType ) {
+			case 'temp':
+				$this->enableAutoCreateTempUser();
+				return $this->getServiceContainer()->getTempUserCreator()
+					->create( null, new FauxRequest() )->getUser();
+			case 'named':
+				return $this->getTestUser()->getUser();
+			case 'suppressor':
+				return $this->getTestUser( [ 'sysop', 'suppress' ] )->getUser();
+			default:
+				return new User();
+		}
+	}
+
+	private function getTitleForHistoryLinkCase( string $pageType ): Title {
+		if ( $pageType === 'article' || $pageType === 'diff' ) {
+			return $this->getExistingTestPage()->getTitle();
+		}
+
+		// The history link needs the page to exist.
+		$pageUser = $this->getMutableTestUser()->getUser();
+		$title = $pageUser->getUserPage();
+		$this->assertStatusGood( $this->editPage( $title, 'User page' ) );
+
+		if ( $pageType === 'hiddenUserPage' ) {
+			$status = $this->getServiceContainer()->getBlockUserFactory()->newBlockUser(
+				$pageUser,
+				$this->getTestUser( [ 'sysop', 'suppress' ] )->getAuthority(),
+				'infinity',
+				'Hide the account',
+				[ 'isHideUser' => true ]
+			)->placeBlock();
+			$this->assertStatusGood( $status );
+		}
+		return $title;
 	}
 
 	/**

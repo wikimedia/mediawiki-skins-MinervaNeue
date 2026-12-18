@@ -235,8 +235,14 @@ class Hooks implements
 		$classes = $out->getProperty( 'bodyClassName' );
 		$isMinerva = $skin instanceof SkinMinerva;
 
-		if ( $isMinerva && $this->skinOptions->get( SkinOptions::HISTORY_IN_PAGE_ACTIONS ) ) {
-			// Class is used when page actions is modified to contain more elements
+		if (
+			$isMinerva &&
+			$this->skinOptions->isRequiredByPage( SkinOptions::HISTORY_IN_PAGE_ACTIONS )
+		) {
+			// Class is used when page actions is modified to contain more elements.
+			// This is added only if the page type requires page history in the
+			// page actions toolbar. If the user requires it, then the
+			// minerva-user-has-history-link css class is added to the html element.
 			$classes .= ' minerva--history-page-action-enabled';
 		}
 

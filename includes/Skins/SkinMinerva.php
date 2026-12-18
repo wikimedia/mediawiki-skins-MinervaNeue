@@ -738,6 +738,10 @@ class SkinMinerva extends SkinMustache implements SkinSupportingFragments {
 		if ( $this->getUser()->isRegistered() ) {
 			$out->addHtmlClasses( 'minerva-user-is-authenticated' );
 		}
+		if ( $this->skinOptions->isEnabledForUser( SkinOptions::HISTORY_IN_PAGE_ACTIONS ) ) {
+			// The class for the page is on <body>, see Hooks::onOutputPageBodyAttributes().
+			$out->addHtmlClasses( 'minerva-user-has-history-link' );
+		}
 	}
 
 	/**

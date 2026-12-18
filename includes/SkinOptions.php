@@ -65,7 +65,11 @@ final class SkinOptions {
 		self::PAGE_ISSUES => false,
 		/** no extension requirements */
 		self::TALK_AT_TOP => true,
-		/** no extension requirements */
+		/**
+		 * Whether to show the history link in the page actions for the user.
+		 * The page can also enable it, see $pageOptions.
+		 * No extension requirements.
+		 */
 		self::HISTORY_IN_PAGE_ACTIONS => true,
 		/** no extension requirements */
 		self::TOOLBAR_SUBMENU => true,
@@ -82,6 +86,13 @@ final class SkinOptions {
 		self::HOME_BUTTON => false,
 	];
 
+	/**
+	 * Options that the page enables for every user, in addition to the above options.
+	 * These options are applied globally for the current page, regardless of the user.
+	 * @var array<string,bool>
+	 */
+	private array $pageOptions = [];
+
 	public function __construct(
 		private readonly HookContainer $hookContainer,
 		private readonly SkinUserPageHelper $skinUserPageHelper,
@@ -89,7 +100,8 @@ final class SkinOptions {
 	}
 
 	/**
-	 * override an existing option or options with new values
+	 * Override an existing option or options with new values.
+	 * This does not disable an option that is set in $pageOptions.
 	 */
 	public function setMultiple( array $options ): void {
 		foreach ( $options as $option => $value ) {
@@ -101,11 +113,23 @@ final class SkinOptions {
 	}
 
 	/**
-	 * Return whether a skin option is truthy. Should be one of self:* constants
+	 * Return whether a skin option is truthy, for the user or for the page.
+	 * Should be one of self:* constants
 	 * @param string $key
 	 * @return bool
 	 */
 	public function get( string $key ): bool {
+		return $this->isEnabledForUser( $key ) || $this->isRequiredByPage( $key );
+	}
+
+	/**
+	 * Return whether a skin option is enabled for the user.
+	 * TODO: TALK_AT_TOP and TOOLBAR_SUBMENU also depend on the page here.
+	 * Move that part to $pageOptions, like HISTORY_IN_PAGE_ACTIONS.
+	 * @param string $key
+	 * @return bool
+	 */
+	public function isEnabledForUser( string $key ): bool {
 		if ( !array_key_exists( $key, $this->skinOptions ) ) {
 			throw new OutOfBoundsException( "SkinOption $key doesn't exist" );
 		}
@@ -113,17 +137,30 @@ final class SkinOptions {
 	}
 
 	/**
+	 * Return whether the page enables a skin option for every user.
+	 * @param string $key
+	 * @return bool
+	 */
+	public function isRequiredByPage( string $key ): bool {
+		return $this->pageOptions[$key] ?? false;
+	}
+
+	/**
 	 * Get all skin options
 	 */
 	public function getAll(): array {
-		return $this->skinOptions;
+		$options = [];
+		foreach ( array_keys( $this->skinOptions ) as $key ) {
+			$options[$key] = $this->get( $key );
+		}
+		return $options;
 	}
 
 	/**
 	 * Return whether any of the skin options have been set
 	 */
 	public function hasSkinOptions(): bool {
-		foreach ( $this->skinOptions as $key => $val ) {
+		foreach ( $this->getAll() as $key => $val ) {
 			if ( $val ) {
 				return true;
 			}
@@ -163,7 +200,15 @@ final class SkinOptions {
 				$isUserPage = $this->skinUserPageHelper->isUserPage();
 				$isUserPageAccessible = $this->skinUserPageHelper->isUserPageAccessibleToCurrentUser();
 				$isUserPageOrUserTalkPage = $isUserPage && $isUserPageAccessible;
-				$requiresHistoryLink = $isUserPageOrUserTalkPage || $isDiffLink;
+
+				// The page of a hidden user is not counted here, for any viewer.
+				// So the page option is the same for every user, and does not
+				// reveal that the account exists (T120883).
+				// Known limitation: a user with the hideuser right only gets the history link
+				// if $wgMinervaHistoryInPageActions is enabled for them.
+				$pageUser = $this->skinUserPageHelper->getPageUser();
+				$isVisibleUserPage = $pageUser !== null && !$pageUser->isHidden();
+				$requiresHistoryLink = $isVisibleUserPage || $isDiffLink;
 			} else {
 				// If no title this must be false
 				$isUserPageOrUserTalkPage = false;
@@ -173,6 +218,11 @@ final class SkinOptions {
 			$advancedMenu = $featuresManager->isFeatureAvailableForCurrentUser(
 				'MinervaAdvancedMainMenu'
 			);
+
+			$this->pageOptions = [
+				self::HISTORY_IN_PAGE_ACTIONS => $requiresHistoryLink,
+			];
+
 			$this->setMultiple( [
 				self::SHOW_DONATE_BANNER => $featuresManager->isFeatureAvailableForCurrentUser( 'MinervaDonateBanner' ),
 				self::SHOW_DONATE => $featuresManager->isFeatureAvailableForCurrentUser( 'MinervaDonateLink' ),
@@ -184,8 +234,8 @@ final class SkinOptions {
 					=> $featuresManager->isFeatureAvailableForCurrentUser( 'MinervaPageIssuesNewTreatment' ),
 				self::MOBILE_OPTIONS => true,
 				self::MAIN_MENU_EXPANDED => $advancedMenu,
-				self::HISTORY_IN_PAGE_ACTIONS => $requiresHistoryLink ?
-					true : $featuresManager->isFeatureAvailableForCurrentUser( 'MinervaHistoryInPageActions' ),
+				self::HISTORY_IN_PAGE_ACTIONS
+					=> $featuresManager->isFeatureAvailableForCurrentUser( 'MinervaHistoryInPageActions' ),
 				self::TOOLBAR_SUBMENU => $isUserPageOrUserTalkPage ?
 					true : $featuresManager->isFeatureAvailableForCurrentUser(
 						Hooks::FEATURE_OVERFLOW_PAGE_ACTIONS
