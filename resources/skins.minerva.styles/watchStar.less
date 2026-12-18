@@ -1,12 +1,7 @@
-// FIXME: For cached HTML hide watchstar for anonymous users
-// after I5589ead5bae5de43c13a4dba9a38dffb06f35f5d is merged for 2 weeks
+// FIXME: Remove once cached HTML from before T408453 has expired.
 // stylelint-disable-next-line selector-max-id
-#page-actions-watch {
+html:not( .minerva-user-is-authenticated ) #page-actions-watch {
 	display: none;
-
-	body.is-authenticated & {
-		display: block;
-	}
 }
 
 .mw-watchlink {
