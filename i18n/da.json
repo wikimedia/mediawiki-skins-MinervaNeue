@@ -55,6 +55,7 @@
 	"minerva-page-tags-language-switcher": "{{PLURAL:$1|Ét|$1}} sprog",
 	"minerva-page-tags-talkpage": "{{PLURAL:$1|$1 diskussion|$1 diskussioner}}",
 	"minerva-page-tags-talkpage-generic": "diskussioner",
+	"minerva-header-home-button": "Hjem",
 	"minerva-prefs-talkpage": "[https://www.mediawiki.org/wiki/Skin_talk:Minerva_Neue Diskussion]",
 	"minerva-skin-desc": "En responsiv mobil-først skin",
 	"skin-minerva-issue-learn-more": "Lær mere",
