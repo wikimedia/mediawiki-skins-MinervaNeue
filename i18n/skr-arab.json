@@ -53,5 +53,7 @@
 	"skin-minerva-issue-learn-more": "ٻیا سِکھو",
 	"skin-minerva-mobile-option-MinervaShowCategories": "ونکیاں",
 	"skin-minerva-mobile-option-MinervaShowCategories-description": "ورقیاں دیاں ونکیاں ݙیکھو",
-	"skin-minerva-recentchanges-warning-enhanced-not-supported": "بدقسمتی نال، موبائل تے نتائج کوں ورقے دے حساب نال گروپ کرݨ دستیاب کائنی۔ جے تُساں ورقے دے حساب نال گروپ کرݨ آلی سہولت ورتݨ چاہندے او تاں براہ کرم ڈیسک ٹاپ سائٹ تے ونڄو۔"
+	"skin-minerva-recentchanges-warning-enhanced-not-supported": "بدقسمتی نال، موبائل تے نتائج کوں ورقے دے حساب نال گروپ کرݨ دستیاب کائنی۔ جے تُساں ورقے دے حساب نال گروپ کرݨ آلی سہولت ورتݨ چاہندے او تاں براہ کرم ڈیسک ٹاپ سائٹ تے ونڄو۔",
+	"minerva.css": "/* اتھاں آلی ساری CSS MinervaNeue سکن دے ورتن آلیاں کیتے لوڈ تھیسی */",
+	"minerva.js": "/* اتھاں آلی ساری جاوا اسکرپٹ MinervaNeue سکن دے ورتن آلیاں کیتے لوڈ تھیسی */"
 }

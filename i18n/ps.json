@@ -51,6 +51,7 @@
 	"minerva-page-tags-language-switcher": "{{PLURAL:$1|$1 ژبه|$1 ژبې}}",
 	"minerva-page-tags-talkpage": "{{PLURAL:$1|$1 شننه|$1 شننې}}",
 	"minerva-page-tags-talkpage-generic": "شننې",
+	"minerva-header-home-button": "کور",
 	"minerva-prefs-talkpage": "[https://www.mediawiki.org/wiki/Skin_talk:Minerva_Neue شننه]",
 	"skinname-minerva": "مينېروانيو",
 	"minerva-skin-desc": "موبايل لومړۍ ځوابگره پوښۍ",
