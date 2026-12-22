@@ -5,6 +5,7 @@ use MediaWiki\Context\RequestContext;
 use MediaWiki\Minerva\Permissions\IMinervaPagePermissions;
 use MediaWiki\Request\FauxRequest;
 use MediaWiki\Skin\Skin;
+use MediaWiki\Skin\SkinTemplate;
 use MediaWiki\Title\Title;
 use MediaWiki\User\User;
 use MobileContext;
@@ -45,7 +46,7 @@ class LoggedInUserCacheabilityMinervaTest extends LoggedInUserCacheabilityTest {
 			]
 		);
 
-		$viewer = $this->getViewerForHistoryLinkCase( $viewerType );
+		$viewer = $this->getTestUserForType( $viewerType );
 		$title = $this->getTitleForHistoryLinkCase( $pageType );
 
 		$skin = $this->prepareSkin( $this->getSkin(), $title, $viewer );
@@ -93,7 +94,7 @@ class LoggedInUserCacheabilityMinervaTest extends LoggedInUserCacheabilityTest {
 		];
 	}
 
-	private function getViewerForHistoryLinkCase( string $viewerType ): User {
+	private function getTestUserForType( string $viewerType ): User {
 		switch ( $viewerType ) {
 			case 'temp':
 				$this->enableAutoCreateTempUser();
@@ -129,6 +130,54 @@ class LoggedInUserCacheabilityMinervaTest extends LoggedInUserCacheabilityTest {
 			$this->assertStatusGood( $status );
 		}
 		return $title;
+	}
+
+	/**
+	 * With fragments on, assert that the page HTML is identical
+	 * for logged out users and temp accounts.
+	 *
+	 * @dataProvider provideLoggedOutSkinOptionCases
+	 */
+	public function testSkinOptionsTemporaryUserVsAnonymous(
+		bool $tabsForBase,
+		bool $historyForBase,
+		bool $moreForBase
+	): void {
+		$this->overrideConfigValues( [
+			'OutputUseFragments' => 'esi',
+			'MinervaTalkAtTop' => [ 'base' => $tabsForBase, 'loggedin' => true ],
+			'MinervaHistoryInPageActions' => [ 'base' => $historyForBase, 'loggedin' => true ],
+			'MinervaOverflowInPageActions' => [ 'base' => $moreForBase, 'loggedin' => true ],
+		] );
+		$title = $this->getExistingTestPage()->getTitle();
+		$tempUser = $this->getTestUserForType( 'temp' );
+
+		$loggedOutHtml = $this->getPageHtml( $title, new User() );
+		$tempHtml = $this->getPageHtml( $title, $tempUser );
+
+		$this->assertSame( $loggedOutHtml, $tempHtml );
+	}
+
+	public static function provideLoggedOutSkinOptionCases(): array {
+		return [
+			//
+			// phab:T449965
+			//
+			// 'none enabled' => [ false, false, false ],
+			// 'tabs only enabled' => [ true, false, false ],
+			// 'View history enabled' => [ false, true, false ],
+			// 'More enabled' => [ false, false, true ],
+			// 'tabs and View history enabled' => [ true, true, false ],
+			// 'tabs and More enabled' => [ true, false, true ],
+			// 'View history and More enabled' => [ false, true, true ],
+			'all enabled' => [ true, true, true ],
+		];
+	}
+
+	private function getPageHtml( Title $title, User $user ): string {
+		/** @var SkinTemplate $skin */
+		$skin = $this->prepareSkin( $this->getSkin(), $title, $user );
+		return $skin->generateHTML();
 	}
 
 	/**
