@@ -1,10 +1,12 @@
 {
 	"@metadata": {
 		"authors": [
-			"Saraiki"
+			"Saraiki",
+			"Tauqeerkhansurani"
 		]
 	},
 	"minerva-last-modified-date": "چھیکڑی تبدیلی مورخہ $1 بوقت $2",
+	"mobile-frontend-cookies-required": "منظر موڈ بدلݨ واسطے کوکیز لوڑیندیاں ہن۔ مہربانی کر تے انہاں کوں فعال کرو تے ولا کوشش کرو۔",
 	"mobile-frontend-editor-edit": "لکھو",
 	"minerva-download": "ڈاؤن لوڈ پی ڈی ایف",
 	"mobile-frontend-editor-redlink-create": "ورقہ بݨاؤ",
@@ -24,6 +26,7 @@
 	"mobile-frontend-meta-data-issues": "ورقے دے مسئلے",
 	"mobile-frontend-meta-data-issues-categories": "ایں ونکی بارے",
 	"mobile-frontend-meta-data-issues-header": "ورقے دے مسئلے",
+	"minerva-meta-data-issues-section-header": "سیکشن مسئلے",
 	"mobile-frontend-placeholder": "ڳولو {{SITENAME}}",
 	"mobile-frontend-random-button": "بے ترتیبا",
 	"mobile-frontend-redirected-from": "\"[[$1]]\" کنوں ولدا رجوع",
@@ -38,13 +41,20 @@
 	"mobile-frontend-user-page-talk": "ڳالھ مہاڑ",
 	"minerva-user-menu-button": "ورتݨ آلے دا مینیو",
 	"minerva-user-navigation": "ورتݨ آلی نیویگیشݨ",
+	"minerva-page-actions-editfull": "مکمل صفحے دی ترمیم کرو",
 	"minerva-page-actions-overflow": "ٻئے",
 	"minerva-page-actions-language-switcher": "زباناں",
 	"minerva-page-actions-history": "تاریخ",
-	"minerva-page-tags-talkpage-generic": "تبصرے",
-	"minerva-prefs-talkpage": "[[mw:Talk:Moderator Tools/Content moderation on mobile web|بحث]]",
+	"minerva-page-tags-language-switcher": "{{PLURAL:$1|$1 زبان|$1 زباناں}}",
+	"minerva-page-tags-talkpage": "{{PLURAL:$1|$1 ڳالھ مہاڑ|$1 ڳالھ مہاڑاں}}",
+	"minerva-page-tags-talkpage-generic": "بحث مباحثہ",
+	"minerva-prefs-talkpage": "[https://www.mediawiki.org/wiki/Skin_talk:Minerva_Neue بحث]",
+	"minerva-skin-desc": "ذمہ دار موبائل پہلے سکن",
 	"skin-minerva-issue-learn-more": "ٻیا سِکھو",
 	"skin-minerva-mobile-option-MinervaShowCategories": "ونکیاں",
 	"skin-minerva-mobile-option-MinervaShowCategories-description": "ورقیاں دیاں ونکیاں ݙیکھو",
+	"skin-minerva-recentchanges-warning-enhanced-not-supported": "بدقسمتی نال، موبائل تے نتائج کوں ورقے دے حساب نال گروپ کرݨ دستیاب کائنی۔ جے تُساں ورقے دے حساب نال گروپ کرݨ آلی سہولت ورتݨ چاہندے او تاں براہ کرم ڈیسک ٹاپ سائٹ تے ونڄو۔",
+	"minerva.css": "/* اتھاں آلی ساری CSS MinervaNeue سکن دے ورتن آلیاں کیتے لوڈ تھیسی */",
+	"minerva.js": "/* اتھاں آلی ساری جاوا اسکرپٹ MinervaNeue سکن دے ورتن آلیاں کیتے لوڈ تھیسی */",
 	"minimal-minerva-lead-section-read-more": "ٻیا پڑھو"
 }
