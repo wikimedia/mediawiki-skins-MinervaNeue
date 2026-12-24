@@ -17,8 +17,7 @@ function isIos( userAgent ) {
  *
  * @memberof DownloadIcon
  * @instance
- * @param {mw.config} mw.config instance
- * @param config
+ * @param {mw.Map} config mw.config instance
  * @param {string} userAgent User agent
  * @param {Window} [windowObj] window object
  * @return {boolean}

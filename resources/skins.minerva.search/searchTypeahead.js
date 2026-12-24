@@ -75,7 +75,6 @@ let searchTypeaheadInitialized = false;
  * @ignore
  * @param {Object} [restClient]
  * @param {Object} [urlGeneratorInstance]
- * @return {Promise}
  */
 function searchTypeahead( restClient, urlGeneratorInstance ) {
 	// On first run we setup Vue app defaults, load and render the App.
