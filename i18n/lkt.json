@@ -14,12 +14,17 @@
 	"mobile-frontend-home-button": "Thiyáta",
 	"mobile-frontend-language-article-heading": "Iyápi",
 	"mobile-frontend-main-menu-login": "Čhaž'óigwa",
+	"mobile-frontend-main-menu-logout": "Čhaž'óigwa-ayúštaƞ",
 	"mobile-frontend-main-menu-nearby": "Khiyéla",
 	"mobile-frontend-main-menu-settings": "Wóigluštaŋ",
+	"mobile-frontend-main-menu-watchlist": "Wóawaƞyaƞke čhašówapi",
 	"mobile-frontend-placeholder": "{{SITENAME}} él wóle {{GENDER:|yo|ye|yo/ye}}",
 	"mobile-frontend-random-button": "Tukté oyúblaye k'éyaš",
+	"mobile-frontend-user-page-contributions": "Táku yéč'uŋ",
+	"mobile-frontend-user-page-talk": "Wóakhiye",
 	"minerva-page-actions-overflow": "Sáƞpȟa",
 	"minerva-page-actions-language-switcher": "Iyápi",
 	"minerva-page-actions-history": "Eháƞni-wóyakapi",
+	"skin-minerva-issue-learn-more": "Táku sáŋpȟa uŋspéič’iya",
 	"skin-minerva-mobile-option-MinervaShowCategories": "Očháže tóna"
 }
